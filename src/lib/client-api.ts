@@ -45,3 +45,10 @@ export function sendEnquiry(input: EnquiryInput) {
 export function sendContact(input: { name: string; phone: string; message?: string; sourcePage?: string; website?: string }) {
   return send<{ ok: true; id: number }>("/contact", { method: "POST", body: JSON.stringify(input) });
 }
+
+export type ReviewInput = { slug: string; guestName: string; guestType: string; rating: number; stayMonth: string; body: string; phone?: string; website?: string };
+
+/** A guest's review of a property. It shows on the website once the host publishes it. */
+export function sendReview(input: ReviewInput) {
+  return send<{ ok: true; id: number }>("/reviews", { method: "POST", body: JSON.stringify(input) });
+}

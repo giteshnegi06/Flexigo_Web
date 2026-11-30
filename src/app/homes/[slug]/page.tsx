@@ -12,6 +12,7 @@ import { Reviews } from "@/components/home/Reviews";
 import { HomeCard } from "@/components/home/HomeCard";
 import { SectionNav } from "@/components/home/SectionNav";
 import { LocationMap } from "@/components/home/LocationMap";
+import { WriteReview } from "@/components/home/WriteReview";
 
 const sections = [
   { id: "overview", label: "Overview" },
@@ -50,7 +51,7 @@ async function HomeContent({ params }: { params: PageProps<"/homes/[slug]">["par
   const others = homes.filter((h) => h.slug !== home.slug);
   const hasMap = home.mapLat != null && home.mapLng != null;
   // Sections with nothing filled in yet are left out, and so are their links in the section menu.
-  const empty = new Set([!home.rooms.length && "rooms", !home.amenities.length && "amenities", !hasMap && "location", !home.reviews.length && "home-reviews", !others.length && "others"]);
+  const empty = new Set([!home.rooms.length && "rooms", !home.amenities.length && "amenities", !hasMap && "location", !others.length && "others"]);
   const menu = sections.filter((s) => !empty.has(s.id));
   const parking = home.amenities.find((a) => /parking/i.test(a.label));
   const town = home.location?.name ?? "Shimla";
@@ -171,12 +172,17 @@ async function HomeContent({ params }: { params: PageProps<"/homes/[slug]">["par
             </section>
           )}
 
-          {home.reviews.length > 0 && (
-            <section className="mt-14" aria-labelledby="home-reviews">
+          <section className="mt-14" aria-labelledby="home-reviews">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <h2 id="home-reviews" className="text-3xl">Guest reviews</h2>
+              <WriteReview slug={home.slug} name={home.name} />
+            </div>
+            {home.reviews.length > 0 ? (
               <div className="mt-6"><Reviews reviews={home.reviews} limit={4} /></div>
-            </section>
-          )}
+            ) : (
+              <p className="mt-4 text-muted">No reviews yet. Stayed here? Be the first to write one.</p>
+            )}
+          </section>
         </div>
 
         <aside id="book" className="scroll-mt-40 lg:sticky lg:top-36 lg:self-start xl:top-40" aria-label="Book this property">
