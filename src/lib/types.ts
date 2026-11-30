@@ -35,6 +35,7 @@ export type Review = { id: number; guestName: string; guestType: GuestType; rati
 
 export type HomeDetail = HomeCard & {
   story: string;
+  houseRules: string[];
   checkInTime: string;
   checkOutTime: string;
   airbnbUrl: string | null;

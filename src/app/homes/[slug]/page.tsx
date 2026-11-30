@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Bath, BedDouble, Clock, MapPin, SquareParking, Users, Wifi } from "lucide-react";
+import { Bath, BedDouble, Clock, MapPin, ScrollText, SquareParking, Users, Wifi } from "lucide-react";
 import { IconCircle, iconFor } from "@/components/ui/IconCircle";
 import { getHolidays, getHome, getHomes, getSite } from "@/lib/api";
 import { inr, prettyTime } from "@/lib/format";
@@ -48,6 +48,11 @@ async function HomeContent({ params }: { params: PageProps<"/homes/[slug]">["par
   const [home, homes, site, holidays] = await Promise.all([getHome(slug), getHomes(), getSite(), getHolidays()]);
   if (!home) notFound();
   const others = homes.filter((h) => h.slug !== home.slug);
+  const hasMap = home.mapLat != null && home.mapLng != null;
+  // Sections with nothing filled in yet are left out, and so are their links in the section menu.
+  const empty = new Set([!home.rooms.length && "rooms", !home.amenities.length && "amenities", !hasMap && "location", !home.reviews.length && "home-reviews", !others.length && "others"]);
+  const menu = sections.filter((s) => !empty.has(s.id));
+  const parking = home.amenities.find((a) => /parking/i.test(a.label));
   const town = home.location?.name ?? "Shimla";
   const inShimla = (home.location?.slug ?? "shimla") === "shimla";
   const placeLine = [home.area, town].filter(Boolean).join(", ") + (inShimla ? ", about 25 to 30 min from Mall Road" : "");
@@ -78,7 +83,7 @@ async function HomeContent({ params }: { params: PageProps<"/homes/[slug]">["par
       <PhotoTour photos={home.photos} name={home.name} />
 
       {/* Direct child of the article so it stays pinned for the whole page */}
-      <SectionNav items={sections} className="mt-6" />
+      <SectionNav items={menu} className="mt-6" />
 
       <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_380px]">
         <div>
@@ -91,7 +96,7 @@ async function HomeContent({ params }: { params: PageProps<"/homes/[slug]">["par
               { icon: Users, text: `Up to ${home.maxGuests} guests` },
               { icon: BedDouble, text: `${home.bedrooms} bedrooms` },
               { icon: Bath, text: `${home.bathrooms} bathrooms` },
-              { icon: SquareParking, text: "Free parking" },
+              ...(parking ? [{ icon: SquareParking, text: /free/i.test(parking.label) ? "Free parking" : "Parking" }] : []),
               { icon: Wifi, text: home.wifiMbps ? `Wi-Fi, ${home.wifiMbps} Mbps` : "Wi-Fi" },
             ].map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-2 rounded-lg border border-forest/15 bg-chip px-3 py-2 text-sm font-medium text-forest">
@@ -112,42 +117,49 @@ async function HomeContent({ params }: { params: PageProps<"/homes/[slug]">["par
 
           <section className="mt-14" aria-labelledby="story">
             <h2 id="story" className="text-3xl">A day at {home.name}</h2>
-            <p className="mt-4 max-w-2xl text-lg text-muted">{home.story}</p>
+            <p className="mt-4 max-w-2xl whitespace-pre-line text-lg text-muted">{home.story || home.summary}</p>
           </section>
 
-          <section className="mt-14" aria-labelledby="rooms">
-            <h2 id="rooms" className="text-3xl">The rooms</h2>
-            <ul className="mt-6 divide-y divide-line border-y border-line">
-              {home.rooms.map((r) => (
-                <li key={r.id} data-reveal className="grid gap-1 py-5 sm:grid-cols-[180px_1fr] sm:gap-6">
-                  <h3 className="font-sans text-lg font-semibold">{r.name}</h3>
-                  <p className="text-muted">{r.description}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {home.rooms.length > 0 && (
+            <section className="mt-14" aria-labelledby="rooms">
+              <h2 id="rooms" className="text-3xl">The rooms</h2>
+              <ul className="mt-6 divide-y divide-line border-y border-line">
+                {home.rooms.map((r) => (
+                  <li key={r.id} data-reveal className="grid gap-1 py-5 sm:grid-cols-[180px_1fr] sm:gap-6">
+                    <h3 className="font-sans text-lg font-semibold">{r.name}</h3>
+                    <p className="text-muted">{r.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-          <section className="mt-14" aria-labelledby="amenities">
-            <h2 id="amenities" className="text-3xl">What the property has</h2>
-            <div className="mt-6 grid gap-8 sm:grid-cols-2">
-              {groups.map(([g, items]) => (
-                <div key={g}>
-                  <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-pine-dark">{groupLabel[g] ?? g}</h3>
-                  <ul className="mt-3 space-y-2.5">
-                    {items.map((i) => (
-                      <li key={i} className="flex items-center gap-3 text-ink"><IconCircle icon={iconFor(i)} size={36} /> {i}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
+          {home.amenities.length > 0 && (
+            <section className="mt-14" aria-labelledby="amenities">
+              <h2 id="amenities" className="text-3xl">What the property has</h2>
+              <div className="mt-6 grid gap-8 sm:grid-cols-2">
+                {groups.map(([g, items]) => (
+                  <div key={g}>
+                    <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-pine-dark">{groupLabel[g] ?? g}</h3>
+                    <ul className="mt-3 space-y-2.5">
+                      {items.map((i) => (
+                        <li key={i} className="flex items-center gap-3 text-ink"><IconCircle icon={iconFor(i)} size={36} /> {i}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className="mt-14" aria-labelledby="rules">
             <h2 id="rules" className="text-3xl">House rules and times</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               <li className="flex items-center gap-3 rounded-xl border border-line bg-card p-3.5"><IconCircle icon={Clock} size={36} /> Check-in from {prettyTime(home.checkInTime)}</li>
               <li className="flex items-center gap-3 rounded-xl border border-line bg-card p-3.5"><IconCircle icon={Clock} size={36} /> Check-out by {prettyTime(home.checkOutTime)}</li>
+              {(home.houseRules ?? []).map((r) => (
+                <li key={r} className="flex items-center gap-3 rounded-xl border border-line bg-card p-3.5"><IconCircle icon={ScrollText} size={36} /> {r}</li>
+              ))}
             </ul>
             <p className="mt-4 text-sm text-muted">See the <Link href="/cancellation-policy" className="underline">cancellation and refund policy</Link> and the <Link href="/terms" className="underline">terms of stay</Link>.</p>
           </section>
@@ -159,10 +171,12 @@ async function HomeContent({ params }: { params: PageProps<"/homes/[slug]">["par
             </section>
           )}
 
-          <section className="mt-14" aria-labelledby="home-reviews">
-            <h2 id="home-reviews" className="text-3xl">Guest reviews</h2>
-            <div className="mt-6"><Reviews reviews={home.reviews} limit={4} /></div>
-          </section>
+          {home.reviews.length > 0 && (
+            <section className="mt-14" aria-labelledby="home-reviews">
+              <h2 id="home-reviews" className="text-3xl">Guest reviews</h2>
+              <div className="mt-6"><Reviews reviews={home.reviews} limit={4} /></div>
+            </section>
+          )}
         </div>
 
         <aside id="book" className="scroll-mt-40 lg:sticky lg:top-36 lg:self-start xl:top-40" aria-label="Book this property">
@@ -180,12 +194,14 @@ async function HomeContent({ params }: { params: PageProps<"/homes/[slug]">["par
         </aside>
       </div>
 
-      <section className="mt-20" aria-labelledby="others">
-        <h2 id="others" className="text-3xl">The other properties</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          {others.map((h) => <HomeCard key={h.slug} home={h} />)}
-        </div>
-      </section>
+      {others.length > 0 && (
+        <section className="mt-20" aria-labelledby="others">
+          <h2 id="others" className="text-3xl">The other properties</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {others.map((h) => <HomeCard key={h.slug} home={h} />)}
+          </div>
+        </section>
+      )}
 
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-line bg-card/95 px-4 py-3 backdrop-blur lg:hidden">
         <p className="text-forest"><span className="text-lg font-semibold">{inr(home.nightlyPrice)}</span> <span className="text-sm text-muted">/ night</span></p>
