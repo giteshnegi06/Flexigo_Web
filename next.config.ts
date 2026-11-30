@@ -7,6 +7,10 @@ const apiIsLocal = ["localhost", "127.0.0.1", "[::1]"].includes(api.hostname);
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // The Compare page was removed; old links land on the properties list instead.
+  async redirects() {
+    return [{ source: "/compare", destination: "/#homes", permanent: true }];
+  },
   images: {
     // Current photos are served from the Flexigo website. Add the new image host here when photos move.
     // Shimla season photos on the guide page come from Unsplash.

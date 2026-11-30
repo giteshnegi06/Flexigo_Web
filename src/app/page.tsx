@@ -99,9 +99,6 @@ export default async function HomePage() {
             <HomeCard key={h.slug} home={h} priority={i === 0} />
           ))}
         </div>
-        <div className="mt-8">
-          <Link href="/compare" className="text-sm font-semibold text-pine-dark underline underline-offset-4">Compare the three properties side by side</Link>
-        </div>
       </section>
 
       <DayStory images={images} />

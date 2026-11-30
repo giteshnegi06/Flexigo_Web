@@ -7,7 +7,6 @@ import { buttonClass } from "../ui/Button";
 
 const links = [
   { href: "/#homes", label: "Properties" },
-  { href: "/compare", label: "Compare" },
   { href: "/guide", label: "Shimla guide" },
   { href: "/stays/families", label: "Stay types" },
   { href: "/about", label: "About" },

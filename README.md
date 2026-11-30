@@ -48,7 +48,6 @@ On a machine with little memory, build with `NODE_OPTIONS=--max-old-space-size=2
 | `/` | Home: hero slideshow with search, the homes, a day in Shimla, moving guest reviews |
 | `/homes/[slug]` | One home: photo tour, section menu, rooms, amenities, reviews, booking card |
 | `/book` | Check availability and send a booking request |
-| `/compare` | The three homes side by side |
 | `/stays/[type]` | Stays for families, couples, workation, friends |
 | `/guide` | Shimla guide |
 | `/about` | About the host |

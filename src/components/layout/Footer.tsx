@@ -29,7 +29,6 @@ export async function Footer() {
             {homes.map((h) => (
               <li key={h.slug}><Link className={linkClass} href={`/homes/${h.slug}`}>{h.name}</Link></li>
             ))}
-            <li><Link className={linkClass} href="/compare">Compare the properties</Link></li>
           </Column>
           <Column title="Stays for">
             {stayTypes.map((s) => (
