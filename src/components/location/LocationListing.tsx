@@ -1,12 +1,12 @@
 "use client";
-// Listing on a location page, laid out like Elivaas: filters on the left (price per night, home type, bedrooms),
+// Listing on a location page, laid out like Elivaas: filters on the left (price per night, bedrooms),
 // then a heading card, the count with a sort menu, and the home cards. On phones the filters open as a bottom sheet.
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { Building2, House, SlidersHorizontal, X } from "lucide-react";
+import { SlidersHorizontal, X } from "lucide-react";
 import { inr } from "@/lib/format";
-import type { Location, LocationHome, PropertyType } from "@/lib/types";
+import type { Location, LocationHome } from "@/lib/types";
 import { PropertyCard } from "./PropertyCard";
 import { Select } from "@/components/ui/Select";
 
@@ -17,20 +17,16 @@ const sorts: { value: Sort; label: string }[] = [
   { value: "price-desc", label: "Price: high to low" },
   { value: "guests", label: "Most guests" },
 ];
-const types: { value: PropertyType; label: string; icon: typeof House }[] = [
-  { value: "apartment", label: "Apartment", icon: Building2 },
-  { value: "villa", label: "Villa", icon: House },
-];
 const STEP = 500;
 
-type Filters = { min: number; max: number; types: PropertyType[]; bedrooms: number[] };
+type Filters = { min: number; max: number; bedrooms: number[] };
 
 export function LocationListing({ location, homes }: { location: Omit<Location, "homeCount">; homes: LocationHome[] }) {
   const prices = homes.map((h) => h.nightlyPrice);
   const floor = prices.length ? Math.floor(Math.min(...prices) / STEP) * STEP : 0;
   const ceil = prices.length ? Math.ceil(Math.max(...prices) / STEP) * STEP : 0;
   const bedroomOptions = [...new Set(homes.map((h) => h.bedrooms))].sort((a, b) => a - b);
-  const none: Filters = { min: floor, max: ceil, types: [], bedrooms: [] };
+  const none: Filters = { min: floor, max: ceil, bedrooms: [] };
   const [filters, setFilters] = useState<Filters>(none);
   const [sort, setSort] = useState<Sort>("recommended");
   const [sheet, setSheet] = useState(false);
@@ -40,7 +36,6 @@ export function LocationListing({ location, homes }: { location: Omit<Location, 
       (h) =>
         h.nightlyPrice >= filters.min &&
         h.nightlyPrice <= filters.max &&
-        (!filters.types.length || filters.types.includes(h.propertyType)) &&
         (!filters.bedrooms.length || filters.bedrooms.includes(h.bedrooms)),
     );
     if (sort === "price-asc") return [...list].sort((a, b) => a.nightlyPrice - b.nightlyPrice);
@@ -49,7 +44,7 @@ export function LocationListing({ location, homes }: { location: Omit<Location, 
     return list;
   }, [homes, filters, sort]);
 
-  const active = filters.min > floor || filters.max < ceil || filters.types.length + filters.bedrooms.length > 0;
+  const active = filters.min > floor || filters.max < ceil || filters.bedrooms.length > 0;
   const noun = (n: number) => `${n} ${n === 1 ? "property" : "properties"}`;
   const panel = <FilterPanel filters={filters} setFilters={setFilters} floor={floor} ceil={ceil} bedroomOptions={bedroomOptions} onClear={() => setFilters(none)} active={active} />;
 
@@ -126,20 +121,6 @@ function FilterPanel({ filters, setFilters, floor, ceil, bedroomOptions, onClear
           </div>
         </section>
       )}
-
-      <section className="border-b border-line py-6" aria-labelledby="f-type">
-        <h2 id="f-type" className="font-sans text-base font-semibold tracking-normal text-ink">Property type</h2>
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          {types.map(({ value, label, icon: Icon }) => {
-            const on = filters.types.includes(value);
-            return (
-              <button key={value} type="button" aria-pressed={on} onClick={() => setFilters({ ...filters, types: toggle(filters.types, value) })} className={`${tile(on)} flex flex-col items-center gap-2 px-3 py-4 text-sm font-semibold`}>
-                <Icon size={26} strokeWidth={1.6} aria-hidden /> {label}
-              </button>
-            );
-          })}
-        </div>
-      </section>
 
       {bedroomOptions.length > 0 && (
         <section className="py-6" aria-labelledby="f-beds">
