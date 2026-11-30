@@ -49,7 +49,7 @@ export function LocationListing({ location, homes }: { location: Omit<Location, 
   const panel = <FilterPanel filters={filters} setFilters={setFilters} floor={floor} ceil={ceil} bedroomOptions={bedroomOptions} onClear={() => setFilters(none)} active={active} />;
 
   return (
-    <div className="mx-auto max-w-site px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pt-32">
+    <div className="mx-auto max-w-site px-4 pb-16 pt-24 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted">
         <Link href="/" className="hover:text-forest">Home</Link> / <span className="text-forest">{location.name}</span>
       </nav>
@@ -59,12 +59,12 @@ export function LocationListing({ location, homes }: { location: Omit<Location, 
         </aside>
 
         <div className="min-w-0">
-          <header className="rounded-card border border-line bg-card p-5 sm:p-6">
-            <h1 className="text-[1.9rem] sm:text-[2.3rem]">Properties in {location.name}</h1>
-            {location.description && <p className="mt-1.5 max-w-3xl text-muted">{location.description}</p>}
+          <header className="rounded-card border border-line bg-card px-5 py-4 sm:px-6">
+            <h1 className="text-[1.6rem] leading-tight sm:text-[1.85rem]">Properties in {location.name}</h1>
+            {location.description && <p className="mt-1 max-w-3xl text-sm text-muted">{location.description}</p>}
           </header>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-lg font-semibold text-ink" aria-live="polite">
               {noun(shown.length)} in {location.name}
             </p>
@@ -77,7 +77,7 @@ export function LocationListing({ location, homes }: { location: Omit<Location, 
           </div>
 
           {shown.length ? (
-            <ul className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {shown.map((h, i) => (
                 <li key={h.slug} className="flex"><PropertyCard home={h} priority={i < 3} /></li>
               ))}
