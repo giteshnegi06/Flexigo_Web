@@ -96,16 +96,16 @@
   }
 }
 
-/* Lenis smooth scrolling */
-html.lenis,
-html.lenis body {
-  height: auto;
+/* Smooth scrolling. Lenis (SmoothScroll.tsx, with lenis/dist/lenis.css from layout.tsx) handles mouse and trackpad.
+   Where Lenis is off (touch screens), the browser's own smooth scrolling is used for in-page jumps.
+   While Lenis is gliding it turns this off, so the two never fight. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
 }
 
 /* Date picker days get a little shorter on short laptop screens so both months fit */
