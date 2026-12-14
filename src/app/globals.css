@@ -1,33 +1,38 @@
 @import "tailwindcss";
 
-/* FlexiGo Stays design tokens (Phase 2, revised after reviewing StayVista and SaffronStays).
+/* FlexiGo Stays design tokens: blue and white. Blue scale: #03195b, #0b2cb1, #1951fc, #3781fc, #cbe9fd.
+   The names (forest, pine, stone) are kept from the first green palette so components did not have to change.
    Every text/background pair listed passes WCAG AA (4.5:1) unless noted. Use these names, never raw colours. */
 @theme {
-  --color-forest: #1c2b24; /* primary: buttons, headings, active states. White on it: 14.8:1 */
-  --color-forest-soft: #2c4237; /* primary hover. White on it: 10.8:1 */
-  --color-stone: #f8f5f0; /* warm sand: alternate sections and panels */
-  --color-stone-deep: #efeae1; /* deeper sand: trust strip, selected rows */
-  --color-pine: #b8862f; /* gold accent: stars, icons, large text only (3.2:1 on white) */
-  --color-pine-dark: #8a5d1a; /* gold for small text and links (5.7:1 on white) */
+  --color-forest: #0b2cb1; /* primary (scale 2): buttons, links, active states and icons, not body text. White on it: 10.5:1 */
+  --color-forest-soft: #1951fc; /* primary hover (scale 3). White on it: 5.8:1 */
+  --color-stone: #f2f9ff; /* palest tint of #cbe9fd: alternate sections and panels (primary on it: 9.9:1) */
+  --color-stone-deep: #e1f1fe; /* deeper tint of #cbe9fd: trust strip, selected rows */
+  --color-pine: #3781fc; /* bright accent (scale 4): icons and large text only (3.7:1 on white) */
+  --color-pine-dark: #1951fc; /* accent for small text and links (scale 3, 5.8:1 on white) */
   --color-card: #ffffff;
-  --color-ink: #1f2622; /* body text (15.5:1 on white) */
-  --color-muted: #5c6560; /* secondary text (6.0:1 on white) */
-  --color-line: #e5e0d7; /* borders and dividers (decorative) */
-  --color-chip: #f1f4f2; /* tinted fact chips (forest text on it: 13.4:1) */
-  --color-night: #16201b; /* footer */
+  --color-heading: #15172f; /* headings, names, prices and labels: near-black navy, so blue stays for actions (17.6:1 on white) */
+  --color-ink: #1b1d3a; /* body text, deep navy (16.4:1 on white) */
+  --color-muted: #565b7a; /* secondary text (6.6:1 on white) */
+  --color-line: #dbe7f5; /* borders and dividers (decorative) */
+  --color-chip: #eaf5fe; /* tinted fact chips (primary text on it: 9.6:1) */
+  --color-night: #03195b; /* footer and the dark band (scale 1, the deepest blue) */
+  --color-mist: #cbe9fd; /* light text on the dark blues (scale 6, 12.8:1 on night; 85% opacity on night: 10:1) */
+  --color-star: #f5a524; /* rating stars, gold as guests expect (decorative, shown with a text rating) */
+  --color-scrim: #12151b; /* neutral near-black behind popups, the photo viewer and over the hero photo, so the page dims without turning blue */
   --color-whatsapp: #1a7f4b; /* 5.0:1 on white */
-  --color-holiday: #1d64c4; /* holidays in the date picker, like StayVista (5.7:1 on white) */
+  --color-holiday: #1d64c4; /* holidays in the date picker (5.7:1 on white) */
   --color-holiday-tint: #eaf2fd; /* holiday cards (holiday text on it: 5.1:1) */
   --color-weekend: #b4232c; /* Sat and Sun headings, date notes (6.5:1 on white) */
-  --color-peach: #f8ece2; /* soft note strip under the search card (ink on it: 14:1) */
-  --color-blush: #f6e3e4; /* right end of the note strip gradient, like StayVista (ink on it: 13.5:1) */
+  --color-peach: #eef7ff; /* soft note strip under the search card (ink on it: 15:1) */
+  --color-blush: #e1f1fe; /* right end of the note strip gradient (ink on it: 14:1) */
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 
   --radius-card: 1rem;
   --radius-control: 0.625rem; /* buttons and inputs: 10px, like the reference sites */
-  --shadow-soft: 0 1px 2px rgb(28 43 36 / 0.04), 0 12px 32px -16px rgb(28 43 36 / 0.22);
+  --shadow-soft: 0 1px 2px rgb(3 25 91 / 0.04), 0 12px 32px -16px rgb(3 25 91 / 0.22);
   --container-site: 80rem;
 }
 
@@ -54,7 +59,7 @@
     font-weight: 500;
     letter-spacing: -0.015em;
     line-height: 1.15;
-    color: var(--color-forest);
+    color: var(--color-heading);
   }
 
   /* Thin, even line icons everywhere (Lucide), like the outline icons on the reference sites */
@@ -72,9 +77,23 @@
   }
 }
 
-/* Elements revealed by GSAP start visible; the animation script hides them only when motion is allowed. */
-[data-reveal] {
-  will-change: transform, opacity;
+/* Elements marked data-reveal fade and lift in as they scroll into view. This is pure CSS on purpose: a script that
+   hid them changed the HTML before React finished hydrating it, which caused hydration errors on property pages.
+   Browsers without scroll-driven animations, and visitors who prefer reduced motion, simply see the content. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
 }
 
 /* Lenis smooth scrolling */

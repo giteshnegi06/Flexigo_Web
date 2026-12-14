@@ -25,7 +25,7 @@ export default async function AboutPage() {
         <div className="divide-y divide-line self-start border-y border-line">
           {faqs.map((f) => (
             <details key={f.q} className="group py-5">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-forest">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-heading">
                 {f.q}
                 <span className="text-2xl text-pine transition-transform group-open:rotate-45" aria-hidden>+</span>
               </summary>

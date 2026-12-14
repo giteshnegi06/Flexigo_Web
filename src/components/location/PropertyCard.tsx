@@ -60,7 +60,7 @@ export function PropertyCard({ home, priority = false }: { home: LocationHome; p
             />
           ))}
         </Link>
-        {discounted && <span className="absolute left-3 top-3 rounded-full bg-card/95 px-3 py-1 text-xs font-semibold text-forest shadow-sm">Save {inr(home.compareAtPrice! - home.nightlyPrice)} a night</span>}
+        {discounted && <span className="absolute left-3 top-3 rounded-full bg-card/95 px-3 py-1 text-xs font-semibold text-heading shadow-sm">Save {inr(home.compareAtPrice! - home.nightlyPrice)} a night</span>}
         <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium capitalize text-white backdrop-blur-sm">{home.propertyType}</span>
         {photos.length > 1 && (
           <>
@@ -74,7 +74,7 @@ export function PropertyCard({ home, priority = false }: { home: LocationHome; p
       </div>
 
       <Link href={`/homes/${home.slug}`} className="flex flex-1 flex-col p-4 sm:p-5">
-        <h3 className="truncate font-display text-[1.35rem] leading-snug text-forest">{home.name}</h3>
+        <h3 className="truncate font-display text-[1.35rem] leading-snug text-heading">{home.name}</h3>
         {place && <p className="text-sm text-muted">{place}</p>}
         <p className="mt-2 text-sm text-ink">
           {home.maxGuests} guests · {home.bedrooms} {home.bedrooms === 1 ? "bedroom" : "bedrooms"} · {home.bathrooms} {home.bathrooms === 1 ? "bathroom" : "bathrooms"}

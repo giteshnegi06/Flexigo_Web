@@ -28,7 +28,7 @@ async function StayTypeContent({ params }: { params: PageProps<"/stays/[type]">[
     <div className="mx-auto max-w-site px-4 pb-10 pt-24 sm:px-6 lg:px-8 lg:pt-32">
       <nav aria-label="Stay types" className="flex flex-wrap gap-2">
         {stayTypes.map((x) => (
-          <Link key={x.slug} href={`/stays/${x.slug}`} aria-current={x.slug === s.slug ? "page" : undefined} className={`min-h-11 content-center rounded-full border px-4 text-sm font-medium ${x.slug === s.slug ? "border-forest bg-forest text-white" : "border-line bg-card text-forest"}`}>
+          <Link key={x.slug} href={`/stays/${x.slug}`} aria-current={x.slug === s.slug ? "page" : undefined} className={`min-h-11 content-center rounded-full border px-4 text-sm font-medium ${x.slug === s.slug ? "border-forest bg-forest text-white" : "border-line bg-card text-heading"}`}>
             {x.title}
           </Link>
         ))}

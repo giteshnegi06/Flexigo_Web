@@ -46,7 +46,7 @@ export function TestimonialsSection({ testimonials, eyebrow = "Testimonials", ti
   return (
     <div className="relative">
       <div className="mx-auto flex max-w-xl flex-col items-center gap-4 text-center">
-        <span className="rounded-full border border-line bg-card px-4 py-1 text-sm font-medium text-forest">{eyebrow}</span>
+        <span className="rounded-full border border-line bg-card px-4 py-1 text-sm font-medium text-heading">{eyebrow}</span>
         <h2 id={titleId} className="text-3xl sm:text-4xl lg:text-[2.75rem]">{title}</h2>
         {description && <p className="text-muted">{description}</p>}
       </div>
@@ -79,7 +79,7 @@ export function TestimonialsSection({ testimonials, eyebrow = "Testimonials", ti
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-5 text-sm font-semibold text-forest transition hover:border-forest"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-5 text-sm font-semibold text-heading transition hover:border-forest"
             >
               {paused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
               {paused ? "Play reviews" : "Pause reviews"}
@@ -105,7 +105,7 @@ function TestimonialsCard({ testimonial, className, ...props }: React.ComponentP
   return (
     <figure className={cn("w-full max-w-sm rounded-3xl border border-line bg-card p-7 shadow-lg shadow-forest/[0.06] md:max-w-xs", className)} {...props}>
       {rating ? (
-        <div className="flex gap-0.5 text-pine" role="img" aria-label={`${rating} out of 5 stars`}>
+        <div className="flex gap-0.5 text-star" role="img" aria-label={`${rating} out of 5 stars`}>
           {Array.from({ length: rating }, (_, i) => (
             <Star key={i} size={15} fill="currentColor" aria-hidden />
           ))}

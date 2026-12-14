@@ -157,7 +157,7 @@ export function BookingPanel({
   return (
     <div className="rounded-card border border-line bg-card p-5 shadow-soft sm:p-6" aria-live="polite">
       <p className="text-sm text-muted">From</p>
-      <p className="text-2xl font-semibold text-forest">
+      <p className="text-2xl font-semibold text-heading">
         {inr(fromPrice)} <span className="text-base font-normal text-muted">/ night</span>
       </p>
 
@@ -214,7 +214,7 @@ export function BookingPanel({
           <dl className="space-y-1.5 text-sm">
             <div className="flex justify-between"><dt className="text-muted">{quote.nights} {quote.nights === 1 ? "night" : "nights"}</dt><dd>{inr(quote.subtotal)}</dd></div>
             <div className="flex justify-between"><dt className="text-muted">Taxes ({quote.taxPercent}%)</dt><dd>{inr(quote.taxes)}</dd></div>
-            <div className="flex justify-between border-t border-line pt-2 text-base font-semibold text-forest"><dt>Total</dt><dd><AnimatedNumber value={quote.total} /></dd></div>
+            <div className="flex justify-between border-t border-line pt-2 text-base font-semibold text-heading"><dt>Total</dt><dd><AnimatedNumber value={quote.total} /></dd></div>
             <div className="flex justify-between text-xs text-muted"><dt>Advance to confirm ({quote.advancePercent}%)</dt><dd>{inr(quote.advance)}</dd></div>
           </dl>
         )}

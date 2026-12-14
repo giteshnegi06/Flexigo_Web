@@ -48,7 +48,7 @@ export function PhotoTour({ photos, name }: { photos: Photo[]; name: string }) {
             <Image src={p.url} alt={p.alt} fill sizes="25vw" className="object-cover transition-transform duration-700 hover:scale-[1.05]" />
           </button>
         ))}
-        <button onClick={() => show(0)} className="absolute bottom-4 right-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-white/95 px-4 text-sm font-semibold text-forest shadow-soft">
+        <button onClick={() => show(0)} className="absolute bottom-4 right-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-white/95 px-4 text-sm font-semibold text-heading shadow-soft">
           <Grid2x2 size={16} aria-hidden /> All {photos.length} photos
         </button>
       </div>
@@ -56,7 +56,7 @@ export function PhotoTour({ photos, name }: { photos: Photo[]; name: string }) {
       <dialog
         ref={dialog}
         onClose={() => setOpen(null)}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-forest/95 p-0 text-white backdrop:bg-black/60"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-scrim/95 p-0 text-white backdrop:bg-black/60"
         aria-label={`${name} photo tour`}
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {

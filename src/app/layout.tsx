@@ -5,7 +5,6 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], display: "swap" });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -19,12 +18,14 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "FlexiGo Stays", locale: "en_IN" },
 };
 
-export const viewport: Viewport = { themeColor: "#23392f", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0b2cb1", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${fraunces.variable} ${inter.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col">
+      {/* Browser extensions (Bitdefender, ColorZilla, Grammarly) add attributes to <body> before React loads.
+          This only ignores attribute differences on <body> itself, never in the page content. */}
+      <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-forest focus:px-4 focus:py-2 focus:text-white">
           Skip to content
         </a>
@@ -36,9 +37,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
         </Suspense>
         <SmoothScroll />
-        <Suspense fallback={null}>
-          <RevealOnScroll />
-        </Suspense>
       </body>
     </html>
   );

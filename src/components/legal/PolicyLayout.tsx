@@ -29,7 +29,7 @@ export function PolicyLayout({ current, title, intro, updated, note, sections, s
   return (
     <div className="mx-auto max-w-site px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pt-32">
       <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted">
-        <Link href="/" className="hover:text-forest">Home</Link> / <Link href="/policies" className="hover:text-forest">Policies</Link> / <span className="text-forest">{title}</span>
+        <Link href="/" className="hover:text-forest">Home</Link> / <Link href="/policies" className="hover:text-forest">Policies</Link> / <span className="text-heading">{title}</span>
       </nav>
       <header className="max-w-3xl">
         <h1 className="text-[2.2rem] sm:text-[2.8rem]">{title}</h1>
@@ -70,12 +70,12 @@ export function PolicyLayout({ current, title, intro, updated, note, sections, s
             <p className="mt-2 text-muted">Write to us or message {site.hostName || "the host"}. We reply within a day, usually much sooner.</p>
             <ul className="mt-5 flex flex-wrap gap-3">
               <li>
-                <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] border border-line bg-card px-4 text-sm font-semibold text-forest transition hover:border-forest">
+                <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] border border-line bg-card px-4 text-sm font-semibold text-heading transition hover:border-forest">
                   <Mail size={17} aria-hidden /> {site.email}
                 </a>
               </li>
               <li>
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] border border-line bg-card px-4 text-sm font-semibold text-forest transition hover:border-forest">
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] border border-line bg-card px-4 text-sm font-semibold text-heading transition hover:border-forest">
                   <Phone size={17} aria-hidden /> {site.phone}
                 </a>
               </li>
@@ -96,7 +96,7 @@ export function PolicyLayout({ current, title, intro, updated, note, sections, s
                   <li key={p.key}>
                     <Link href={p.href} className="group flex h-full items-start justify-between gap-3 rounded-2xl border border-line bg-card p-5 transition hover:border-forest">
                       <span>
-                        <span className="block font-semibold text-forest">{p.title}</span>
+                        <span className="block font-semibold text-heading">{p.title}</span>
                         <span className="mt-1 block text-sm text-muted">{p.text}</span>
                       </span>
                       <ArrowUpRight size={18} className="shrink-0 text-muted transition group-hover:text-forest" aria-hidden />

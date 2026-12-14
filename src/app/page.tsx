@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Phone, ShieldCheck, Wifi, Zap } from "lucide-react";
+import { ArrowRight, MapPin, Phone, ShieldCheck, Wifi, Zap } from "lucide-react";
 import { getHolidays, getHomes, getImages, getLocations, getPlaces, getReviews, getSite } from "@/lib/api";
 import { faqs, seasons, stayTypes } from "@/lib/content";
 import { Collection } from "@/components/home/Collection";
@@ -40,7 +40,7 @@ export default async function HomePage() {
             <li key={t} data-reveal className="flex items-start gap-3">
               <IconCircle icon={Icon} size={44} />
               <span>
-                <span className="block font-semibold text-forest">{t}</span>
+                <span className="block font-semibold text-heading">{t}</span>
                 <span className="text-sm text-muted">{d}</span>
               </span>
             </li>
@@ -103,17 +103,19 @@ export default async function HomePage() {
 
       <DayStory images={images} />
 
-      <section className="bg-forest py-20 text-[#c9d2cc] lg:py-28" aria-labelledby="types-title">
+      <section className="bg-night py-20 text-mist lg:py-28" aria-labelledby="types-title">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-pine">Good for</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-mist">Good for</p>
           <h2 id="types-title" data-reveal className="mt-3 max-w-2xl text-4xl text-white sm:text-5xl">A property that fits how you travel</h2>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {stayTypes.map((s) => (
               <li key={s.type} data-reveal>
-                <Link href={`/stays/${s.slug}`} className="group flex h-full flex-col rounded-card border border-white/15 p-6 transition-colors hover:bg-white/5">
+                <Link href={`/stays/${s.slug}`} className="group flex h-full flex-col rounded-card border border-white/10 bg-white/[0.06] p-6 transition-colors duration-300 hover:border-mist/40 hover:bg-white/[0.11]">
                   <h3 className="text-2xl text-white">{s.title}</h3>
-                  <p className="mt-3 flex-1 text-[#c9d2cc]">{s.text}</p>
-                  <span className="mt-6 text-sm font-semibold text-pine group-hover:underline">See matching properties</span>
+                  <p className="mt-3 flex-1 text-mist/85">{s.text}</p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white underline-offset-4 group-hover:underline">
+                    See matching properties <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                  </span>
                 </Link>
               </li>
             ))}
@@ -148,7 +150,7 @@ export default async function HomePage() {
           <ul className="grid gap-3 sm:grid-cols-2">
             {places.slice(0, 6).map((p) => (
               <li key={p.id} data-reveal className="rounded-2xl border border-line p-4">
-                <p className="flex items-center gap-2 font-semibold text-forest"><MapPin size={16} className="text-pine-dark" aria-hidden /> {p.name}</p>
+                <p className="flex items-center gap-2 font-semibold text-heading"><MapPin size={16} className="text-pine-dark" aria-hidden /> {p.name}</p>
                 <p className="mt-1 text-sm text-muted">{p.description}</p>
               </li>
             ))}
@@ -182,7 +184,7 @@ export default async function HomePage() {
           <div className="divide-y divide-line border-y border-line">
             {faqs.map((f) => (
               <details key={f.q} className="group py-5">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-forest">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-heading">
                   {f.q}
                   <span className="text-2xl text-pine transition-transform group-open:rotate-45" aria-hidden>+</span>
                 </summary>

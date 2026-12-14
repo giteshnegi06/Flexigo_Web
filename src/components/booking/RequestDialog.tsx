@@ -40,7 +40,7 @@ export function RequestDialog({ homeName, coverPhoto, checkIn, checkOut, adults,
   // On tablets and computers the summary sits beside the form, so the whole popup fits on screen without scrolling.
   return createPortal(
     <div className="fixed inset-0 z-[80] flex items-end justify-center md:items-center md:p-6">
-      <div ref={backdrop} className="absolute inset-0 bg-night/60 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
+      <div ref={backdrop} className="absolute inset-0 bg-scrim/60 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
       <div
         ref={box}
         role="dialog"
@@ -74,13 +74,13 @@ export function RequestDialog({ homeName, coverPhoto, checkIn, checkOut, adults,
             </div>
           </div>
           <dl className="mx-4 mb-4 space-y-1 border-t border-line pt-3 text-sm md:mx-5 md:mb-5 md:mt-auto">
-            <div className="flex justify-between font-semibold text-forest"><dt>Total (incl. {quote.taxPercent}% taxes)</dt><dd>{inr(quote.total)}</dd></div>
+            <div className="flex justify-between font-semibold text-heading"><dt>Total (incl. {quote.taxPercent}% taxes)</dt><dd>{inr(quote.total)}</dd></div>
             <div className="flex justify-between text-xs text-muted"><dt>Advance to confirm ({quote.advancePercent}%)</dt><dd>{inr(quote.advance)}</dd></div>
           </dl>
         </aside>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-5 md:px-7 md:pb-6 md:pt-6" data-lenis-prevent>
-          <p id="request-title" className="pr-10 font-display text-2xl text-forest md:text-[1.75rem]">Request your stay</p>
+          <p id="request-title" className="pr-10 font-display text-2xl text-heading md:text-[1.75rem]">Request your stay</p>
           <p className="text-sm text-muted">The host confirms your dates before you pay anything.</p>
 
           <form onSubmit={onSubmit} className="mt-4 space-y-3">

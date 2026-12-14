@@ -2,11 +2,13 @@
 import { cacheLife, cacheTag } from "next/cache";
 
 // Everything read from the API carries this tag. Saving in the admin calls /api/revalidate, which expires it,
-// so the next visit shows the change. Without that call, data is still refreshed within about a minute.
+// so the next visit shows the change. Without that call, the server still refreshes data within about a minute.
+// stale is how long a browser may reuse what it already loaded. It must be at least 5 minutes, or Next.js leaves the
+// data out of the instant page shell and every navigation waits for it ("URL data / uncached data outside Suspense").
 export const CONTENT_TAG = "content";
 const fresh = () => {
   cacheTag(CONTENT_TAG);
-  cacheLife({ stale: 30, revalidate: 60, expire: 86400 });
+  cacheLife({ stale: 300, revalidate: 60, expire: 86400 });
 };
 import type { Holiday, HomeCard, HomeDetail, Location, LocationHome, Place, Review, SiteImages, SiteInfo } from "./types";
 

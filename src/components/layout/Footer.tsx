@@ -8,7 +8,7 @@ import { FloatingContact } from "./FloatingContact";
 import { GetInTouch } from "./GetInTouch";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-const linkClass = "text-[0.95rem] text-[#c9d2cc] transition-colors duration-200 hover:text-white";
+const linkClass = "text-[0.95rem] text-mist transition-colors duration-200 hover:text-white";
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -23,7 +23,7 @@ export async function Footer() {
   const [site, homes, places] = await Promise.all([getSite().catch(() => null), getHomes().catch(() => []), getPlaces().catch(() => [])]);
   return (
     <>
-      <footer className="relative mt-24 overflow-hidden bg-night text-[#c9d2cc]">
+      <footer className="relative mt-24 overflow-hidden bg-night text-mist">
         <div className="relative z-10 mx-auto grid max-w-site gap-x-8 gap-y-10 px-4 pb-10 pt-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-5 lg:px-8">
           <Column title="Properties in Shimla">
             {homes.map((h) => (

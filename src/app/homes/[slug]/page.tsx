@@ -79,7 +79,7 @@ async function HomeContent({ params }: { params: PageProps<"/homes/[slug]">["par
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted">
         {/* "Home / Properties / ..." read as the same word twice, so the trail starts at the list of homes. */}
-        <Link href="/#homes" className="hover:text-forest">Properties</Link> / <span className="text-forest">{home.name}</span>
+        <Link href="/#homes" className="hover:text-forest">Properties</Link> / <span className="text-heading">{home.name}</span>
       </nav>
       <PhotoTour photos={home.photos} name={home.name} />
 
@@ -100,7 +100,7 @@ async function HomeContent({ params }: { params: PageProps<"/homes/[slug]">["par
               ...(parking ? [{ icon: SquareParking, text: /free/i.test(parking.label) ? "Free parking" : "Parking" }] : []),
               { icon: Wifi, text: home.wifiMbps ? `Wi-Fi, ${home.wifiMbps} Mbps` : "Wi-Fi" },
             ].map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-2 rounded-lg border border-forest/15 bg-chip px-3 py-2 text-sm font-medium text-forest">
+              <li key={text} className="flex items-center gap-2 rounded-lg border border-forest/15 bg-chip px-3 py-2 text-sm font-medium text-heading">
                 <Icon size={17} aria-hidden /> {text}
               </li>
             ))}
@@ -210,7 +210,7 @@ async function HomeContent({ params }: { params: PageProps<"/homes/[slug]">["par
       )}
 
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-line bg-card/95 px-4 py-3 backdrop-blur lg:hidden">
-        <p className="text-forest"><span className="text-lg font-semibold">{inr(home.nightlyPrice)}</span> <span className="text-sm text-muted">/ night</span></p>
+        <p className="text-heading"><span className="text-lg font-semibold">{inr(home.nightlyPrice)}</span> <span className="text-sm text-muted">/ night</span></p>
         <a href="#book" className="inline-flex min-h-12 items-center rounded-[var(--radius-control)] bg-forest px-6 font-semibold text-white">Check dates</a>
       </div>
     </article>

@@ -30,6 +30,7 @@ export function Header() {
   // On the home page the header sits over the dark hero photo until the visitor scrolls.
   const overHero = pathname === "/" && !scrolled && !open;
   const ink = overHero ? "text-white" : "text-forest";
+  const navInk = overHero ? "text-white" : "text-heading";
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${overHero ? "bg-gradient-to-b from-black/35 to-transparent" : "bg-card/95 shadow-[0_1px_0_var(--color-line),0_8px_24px_-18px_rgb(0_0_0/0.25)] backdrop-blur"}`}>
@@ -40,7 +41,7 @@ export function Header() {
         </Link>
         <nav className="hidden items-center gap-7 xl:flex" aria-label="Main">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className={`relative text-[0.95rem] font-medium ${ink} after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-pine after:transition-transform hover:after:origin-left hover:after:scale-x-100`}>
+            <Link key={l.href} href={l.href} className={`relative text-[0.95rem] font-medium ${navInk} after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-pine after:transition-transform hover:after:origin-left hover:after:scale-x-100`}>
               {l.label}
             </Link>
           ))}
@@ -55,7 +56,7 @@ export function Header() {
       <div id="mobile-menu" hidden={!open} className="h-[calc(100dvh-4rem)] overflow-y-auto bg-card px-4 pb-10 xl:hidden">
         <nav className="flex flex-col pt-4" aria-label="Mobile">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-line py-4 font-display text-2xl text-forest">
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-line py-4 font-display text-2xl text-heading">
               {l.label}
             </Link>
           ))}

@@ -77,7 +77,7 @@ function ReviewDialog({ slug, name, onClose }: { slug: string; name: string; onC
 
   return createPortal(
     <div className="fixed inset-0 z-[85] flex items-end justify-center md:items-center md:p-6">
-      <div ref={backdrop} className="absolute inset-0 bg-night/60 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
+      <div ref={backdrop} className="absolute inset-0 bg-scrim/60 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
       <div ref={box} role="dialog" aria-modal="true" aria-labelledby="review-title" className="relative max-h-[94svh] w-full overflow-y-auto overscroll-contain rounded-t-[1.6rem] bg-card shadow-2xl md:max-w-lg md:rounded-card" data-lenis-prevent>
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 grid size-11 place-items-center rounded-full hover:bg-stone">
           <X size={22} aria-hidden />
@@ -87,13 +87,13 @@ function ReviewDialog({ slug, name, onClose }: { slug: string; name: string; onC
           {sent ? (
             <div className="py-4 text-center">
               <CircleCheck size={48} className="mx-auto text-pine-dark" aria-hidden />
-              <p id="review-title" className="mt-3 font-display text-2xl text-forest">Thank you, {sent.split(" ")[0]}</p>
+              <p id="review-title" className="mt-3 font-display text-2xl text-heading">Thank you, {sent.split(" ")[0]}</p>
               <p className="mt-2 text-muted">Your review of {name} has been sent. It appears on this page once the host has checked it.</p>
               <Button type="button" onClick={onClose} className="mt-6 w-full">Back to the property</Button>
             </div>
           ) : (
             <>
-              <p id="review-title" className="pr-10 font-display text-[1.75rem] leading-tight text-forest">Review your stay</p>
+              <p id="review-title" className="pr-10 font-display text-[1.75rem] leading-tight text-heading">Review your stay</p>
               <p className="mt-1 text-muted">How was {name}? Your review helps other guests choose.</p>
 
               <form onSubmit={submit} className="mt-5 space-y-4" noValidate>
@@ -110,10 +110,10 @@ function ReviewDialog({ slug, name, onClose }: { slug: string; name: string; onC
                         aria-pressed={rating === n}
                         className="grid size-11 place-items-center rounded-full hover:bg-stone"
                       >
-                        <Star size={28} aria-hidden className={n <= shown ? "fill-pine text-pine" : "text-line"} />
+                        <Star size={28} aria-hidden className={n <= shown ? "fill-star text-star" : "text-line"} />
                       </button>
                     ))}
-                    <span className="ml-2 text-sm font-medium text-forest" aria-live="polite">{FEEL[shown]}</span>
+                    <span className="ml-2 text-sm font-medium text-heading" aria-live="polite">{FEEL[shown]}</span>
                   </div>
                 </div>
 
@@ -121,7 +121,7 @@ function ReviewDialog({ slug, name, onClose }: { slug: string; name: string; onC
                   <span id="who-label" className={label}>Who stayed</span>
                   <div className="mt-1.5 flex flex-wrap gap-2">
                     {WHO.map((w) => (
-                      <button key={w.value} type="button" aria-pressed={who === w.value} onClick={() => setWho(w.value)} className={`min-h-10 rounded-full border px-4 text-sm font-medium transition-colors ${who === w.value ? "border-forest bg-forest text-white" : "border-line bg-card text-forest hover:border-forest"}`}>
+                      <button key={w.value} type="button" aria-pressed={who === w.value} onClick={() => setWho(w.value)} className={`min-h-10 rounded-full border px-4 text-sm font-medium transition-colors ${who === w.value ? "border-forest bg-forest text-white" : "border-line bg-card text-heading hover:border-forest"}`}>
                         {w.label}
                       </button>
                     ))}
