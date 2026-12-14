@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { Suspense } from "react";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -22,7 +23,7 @@ export const viewport: Viewport = { themeColor: "#0b2cb1", width: "device-width"
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${inter.variable} antialiased`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${fraunces.variable} ${inter.variable} antialiased`}>
       {/* Browser extensions (Bitdefender, ColorZilla, Grammarly) add attributes to <body> before React loads.
           This only ignores attribute differences on <body> itself, never in the page content. */}
       <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
