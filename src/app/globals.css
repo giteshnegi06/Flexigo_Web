@@ -202,3 +202,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     animation: none;
   }
 }
+
+/* Numbered lists and bold text in admin-written Markdown (policies, About) */
+.policy-body ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.policy-body strong {
+  color: var(--color-heading);
+  font-weight: 600;
+}

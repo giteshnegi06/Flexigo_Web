@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, Phone, ShieldCheck, Wifi, Zap } from "lucide-react";
-import { getHolidays, getHomes, getImages, getLocations, getPlaces, getReviews, getSite } from "@/lib/api";
-import { faqs, seasons, stayTypes } from "@/lib/content";
+import { getContent, getHolidays, getHomes, getImages, getLocations, getPlaces, getReviews, getSite } from "@/lib/api";
+import { fill } from "@/lib/text";
 import { Collection } from "@/components/home/Collection";
 import { whatsappLink } from "@/lib/format";
 import { Hero } from "@/components/home/Hero";
@@ -18,7 +18,19 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 const reviewRole: Record<string, string> = { family: "Family stay", couple: "Couple's stay", workation: "Workation", friends: "Trip with friends", general: "Guest" };
 
 export default async function HomePage() {
-  const [homes, reviews, site, places, holidays, images, locations] = await Promise.all([getHomes(), getReviews(), getSite(), getPlaces(), getHolidays(), getImages(), getLocations()]);
+  const [homes, reviews, site, places, holidays, images, locations, content] = await Promise.all([
+    getHomes(),
+    getReviews(),
+    getSite(),
+    getPlaces(),
+    getHolidays(),
+    getImages(),
+    getLocations(),
+    getContent(),
+  ]);
+  const t = content.home;
+  // The four highlights keep their icons by position; their words come from the admin panel.
+  const highlightIcons = [ShieldCheck, Zap, Wifi, WhatsAppIcon];
 
   return (
     <>
@@ -27,16 +39,12 @@ export default async function HomePage() {
         holidays={holidays}
         whatsappNumber={site.whatsappNumber}
         heroImage={images.hero}
+        note={t.heroNote}
       />
 
       <section aria-label="Why guests choose us" className="border-b border-line bg-stone">
         <ul className="mx-auto grid max-w-site grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4 lg:px-8">
-          {[
-            { icon: ShieldCheck, t: "Gated community", d: "Reception, lift and parking" },
-            { icon: Zap, t: "Power backup", d: "Heaters and Wi-Fi stay on" },
-            { icon: Wifi, t: "Workation ready", d: "Desks and fast Wi-Fi" },
-            { icon: WhatsAppIcon, t: `Host ${site.hostName || "nearby"}`, d: "Quick replies on WhatsApp" },
-          ].map(({ icon: Icon, t, d }) => (
+          {t.highlights.map((h, i) => ({ icon: highlightIcons[i % highlightIcons.length], t: fill(h.title, site), d: fill(h.text, site) })).map(({ icon: Icon, t, d }) => (
             <li key={t} data-reveal className="flex items-start gap-3">
               <IconCircle icon={Icon} size={44} />
               <span>
@@ -48,11 +56,11 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      <LocationCards locations={locations} />
+      <LocationCards locations={locations} title={t.locationsTitle} />
 
       <section className="mx-auto max-w-site px-4 pt-20 sm:px-6 lg:px-8 lg:pt-28" aria-labelledby="collection-title">
-        <SectionHeading eyebrow="The FlexiGo collection" title="Three properties, one host, all of Shimla" id="collection-title">
-          Browse each home, then plan your days with our Shimla guide and the Flexigo Holidays team.
+        <SectionHeading eyebrow={t.collection.eyebrow} title={t.collection.title} id="collection-title">
+          {fill(t.collection.intro, site)}
         </SectionHeading>
         <div className="mt-10">
           <Collection
@@ -68,8 +76,8 @@ export default async function HomePage() {
               })),
               {
                 key: "guide",
-                title: "Shimla guide",
-                badge: "Plan your days",
+                title: t.guideCard.title,
+                badge: t.guideCard.badge,
                 badgeIcon: "guide",
                 points: places.slice(0, 4).map((p) => p.name),
                 image: images["collection-guide"]?.url ?? homes[0]?.coverPhoto ?? "",
@@ -77,12 +85,12 @@ export default async function HomePage() {
               },
               {
                 key: "trips",
-                title: "Trips and cabs",
-                badge: "By Flexigo Holidays",
+                title: t.tripsCard.title,
+                badge: t.tripsCard.badge,
                 badgeIcon: "trips",
-                points: ["Day trips to Kufri and Mashobra", "Station and airport pickups", "Himachal, Kashmir and Ladakh tours", "Planned by a local team"],
+                points: t.tripsCard.points,
                 image: images["collection-trips"]?.url ?? homes[0]?.coverPhoto ?? "",
-                href: "https://www.flexigoholidays.com/",
+                href: t.tripsCard.link,
                 external: true,
               },
             ]}
@@ -91,8 +99,8 @@ export default async function HomePage() {
       </section>
 
       <section id="homes" className="mx-auto max-w-site scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8 lg:py-28" aria-labelledby="homes-title">
-        <SectionHeading eyebrow="Properties" title="Choose your property and see prices" id="homes-title">
-          Each home is fully equipped and looked after by a team that stays close by.
+        <SectionHeading eyebrow={t.homes.eyebrow} title={t.homes.title} id="homes-title">
+          {fill(t.homes.intro, site)}
         </SectionHeading>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {homes.map((h, i) => (
@@ -101,14 +109,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <DayStory images={images} />
+      <DayStory images={images} steps={content.dayStory} eyebrow={t.day.eyebrow} title={t.day.title} />
 
       <section className="bg-night py-20 text-mist lg:py-28" aria-labelledby="types-title">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-mist">Good for</p>
-          <h2 id="types-title" data-reveal className="mt-3 max-w-2xl text-4xl text-white sm:text-5xl">A property that fits how you travel</h2>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-mist">{t.goodFor.eyebrow}</p>
+          <h2 id="types-title" data-reveal className="mt-3 max-w-2xl text-4xl text-white sm:text-5xl">{t.goodFor.title}</h2>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {stayTypes.map((s) => (
+            {content.stayTypes.map((s) => (
               <li key={s.type} data-reveal>
                 <Link href={`/stays/${s.slug}`} className="group flex h-full flex-col rounded-card border border-white/10 bg-white/[0.06] p-6 transition-colors duration-300 hover:border-mist/40 hover:bg-white/[0.11]">
                   <h3 className="text-2xl text-white">{s.title}</h3>
@@ -126,9 +134,9 @@ export default async function HomePage() {
       <section className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28" aria-labelledby="reviews-title">
         <TestimonialsSection
           titleId="reviews-title"
-          eyebrow="Guest reviews"
-          title="What guests say about their stay"
-          description={`${reviews.length} five-star reviews, shared by guests on Airbnb.`}
+          eyebrow={t.reviews.eyebrow}
+          title={t.reviews.title}
+          description={fill(t.reviews.description, site, { count: reviews.length })}
           testimonials={reviews.map((r) => ({
             quote: r.body,
             name: r.guestName,
@@ -142,8 +150,8 @@ export default async function HomePage() {
       <section className="mx-auto max-w-site px-4 sm:px-6 lg:px-8" aria-labelledby="around-title">
         <div className="grid gap-10 rounded-[2rem] bg-card p-6 shadow-soft sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:p-14">
           <div>
-            <SectionHeading eyebrow="Around you" title="Quiet hills, Shimla within reach" id="around-title">
-              Guests reach Mall Road and the Ridge in about 25 to 30 minutes by car, then come home to silence.
+            <SectionHeading eyebrow={t.around.eyebrow} title={t.around.title} id="around-title">
+              {fill(t.around.intro, site)}
             </SectionHeading>
             <ButtonLink href="/guide" variant="outline" className="mt-8">Open the Shimla guide</ButtonLink>
           </div>
@@ -159,11 +167,11 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-site px-4 py-20 sm:px-6 lg:px-8 lg:py-28" aria-labelledby="seasons-title">
-        <SectionHeading eyebrow="Seasons" title="Shimla in every season" id="seasons-title">
-          Typical temperatures, so you know what to pack.
+        <SectionHeading eyebrow={t.seasons.eyebrow} title={t.seasons.title} id="seasons-title">
+          {fill(t.seasons.intro, site)}
         </SectionHeading>
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {seasons.map((s) => (
+          {content.seasons.map((s) => (
             <li key={s.name} data-reveal className="overflow-hidden rounded-card bg-card shadow-soft">
               <div className="relative aspect-[4/3] bg-stone">
                 {images[s.image] && <Image src={images[s.image].url} alt={images[s.image].alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />}
@@ -180,15 +188,15 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-site px-4 sm:px-6 lg:px-8" aria-labelledby="faq-title">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading eyebrow="Good to know" title="Questions guests ask" id="faq-title" />
+          <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} id="faq-title" />
           <div className="divide-y divide-line border-y border-line">
-            {faqs.map((f) => (
+            {content.faqs.map((f) => (
               <details key={f.q} className="group py-5">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-heading">
                   {f.q}
                   <span className="text-2xl text-pine transition-transform group-open:rotate-45" aria-hidden>+</span>
                 </summary>
-                <p className="mt-3 text-muted">{f.a}</p>
+                <p className="mt-3 text-muted">{fill(f.a, site)}</p>
               </details>
             ))}
           </div>
@@ -198,8 +206,8 @@ export default async function HomePage() {
       <section className="mx-auto mt-20 max-w-site px-4 sm:px-6 lg:mt-28 lg:px-8" aria-labelledby="host-title">
         <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-pine/15 p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 id="host-title" className="text-3xl sm:text-4xl">Questions before you book?</h2>
-            <p className="mt-3 max-w-xl text-lg text-muted">Message {site.hostName || "the host"} on WhatsApp or call. Guests often mention how quickly the host replies.</p>
+            <h2 id="host-title" className="text-3xl sm:text-4xl">{t.contact.title}</h2>
+            <p className="mt-3 max-w-xl text-lg text-muted">{fill(t.contact.text, site)}</p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <ButtonLink href={whatsappLink(site.whatsappNumber, "Hi, I'd like to know more about FlexiGo Stays.")} variant="whatsapp"><WhatsAppIcon size={18} /> WhatsApp</ButtonLink>

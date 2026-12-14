@@ -2,23 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getHomes, getReviews } from "@/lib/api";
-import { stayTypes } from "@/lib/content";
+import { getContent, getHomes, getReviews } from "@/lib/api";
 import { HomeCard } from "@/components/home/HomeCard";
 import { Reviews } from "@/components/home/Reviews";
 
-export function generateStaticParams() {
+// The four page addresses are fixed; titles and text are edited in the admin panel (Website text > Good for).
+export async function generateStaticParams() {
+  const { stayTypes } = await getContent();
   return stayTypes.map((s) => ({ type: s.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/stays/[type]">): Promise<Metadata> {
-  const { type } = await params;
+  const [{ type }, { stayTypes }] = await Promise.all([params, getContent()]);
   const s = stayTypes.find((x) => x.slug === type);
   return s ? { title: `Shimla stays for ${s.title.toLowerCase()}`, description: s.text } : { title: "Stay types" };
 }
 
 async function StayTypeContent({ params }: { params: PageProps<"/stays/[type]">["params"] }) {
-  const { type } = await params;
+  const [{ type }, { stayTypes }] = await Promise.all([params, getContent()]);
   const s = stayTypes.find((x) => x.slug === type);
   if (!s) notFound();
   const [homes, reviews] = await Promise.all([getHomes(), getReviews()]);

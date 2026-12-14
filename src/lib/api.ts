@@ -10,7 +10,7 @@ const fresh = () => {
   cacheTag(CONTENT_TAG);
   cacheLife({ stale: 300, revalidate: 60, expire: 86400 });
 };
-import type { Holiday, HomeCard, HomeDetail, Location, LocationHome, Place, Review, SiteImages, SiteInfo } from "./types";
+import type { Holiday, HomeCard, HomeDetail, Location, LocationHome, Place, Review, SiteContent, SiteImages, SiteInfo } from "./types";
 
 // Trailing slashes are removed, so "https://api.example/" does not produce "//api/..." URLs (Vercel redirects those).
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").trim().replace(/\/+$/, "");
@@ -70,16 +70,24 @@ export async function getReviews(): Promise<Review[]> {
   return get<Review[]>("/reviews");
 }
 
-export async function getPlaces(): Promise<Place[]> {
+// The website is the Shimla guide, so it lists only the places filed under Shimla in the admin.
+export async function getPlaces(location = "shimla"): Promise<Place[]> {
   "use cache";
   fresh();
-  return get<Place[]>("/places");
+  return get<Place[]>(`/places?location=${encodeURIComponent(location)}`);
 }
 
 export async function getSite(): Promise<SiteInfo> {
   "use cache";
   fresh();
   return get<SiteInfo>("/site");
+}
+
+/** All website text (home page sections, FAQs, guide, about, policies), edited in the admin panel. */
+export async function getContent(): Promise<SiteContent> {
+  "use cache";
+  fresh();
+  return get<SiteContent>("/content");
 }
 
 /** Holidays for the date picker, from today for about a year. The browser hides any that have passed. */

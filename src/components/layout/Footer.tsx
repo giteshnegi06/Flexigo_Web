@@ -1,8 +1,7 @@
 // Footer in the style of the Elivaas footer: dark background, grouped link columns with bold white headings,
 // a large faded wordmark behind the bottom row, and floating WhatsApp and call buttons.
 import Link from "next/link";
-import { getHomes, getPlaces, getSite } from "@/lib/api";
-import { stayTypes } from "@/lib/content";
+import { getContent, getHomes, getPlaces, getSite } from "@/lib/api";
 import { whatsappLink } from "@/lib/format";
 import { FloatingContact } from "./FloatingContact";
 import { GetInTouch } from "./GetInTouch";
@@ -20,7 +19,8 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
 }
 
 export async function Footer() {
-  const [site, homes, places] = await Promise.all([getSite().catch(() => null), getHomes().catch(() => []), getPlaces().catch(() => [])]);
+  const [site, homes, places, content] = await Promise.all([getSite().catch(() => null), getHomes().catch(() => []), getPlaces().catch(() => []), getContent().catch(() => null)]);
+  const stayTypes = content?.stayTypes ?? [];
   return (
     <>
       <footer className="relative mt-24 overflow-hidden bg-night text-mist">

@@ -21,9 +21,9 @@ gsap.registerPlugin(SplitText, useGSAP);
 
 const SLIDE_MS = 6000;
 
-type Props = { homes: SearchHome[]; holidays: Holiday[]; whatsappNumber: string; heroImage?: SiteImage };
+type Props = { homes: SearchHome[]; holidays: Holiday[]; whatsappNumber: string; heroImage?: SiteImage; note: string };
 
-export function Hero({ homes, holidays, whatsappNumber, heroImage }: Props) {
+export function Hero({ homes, holidays, whatsappNumber, heroImage, note }: Props) {
   const root = useRef<HTMLElement>(null);
   const touchX = useRef<number | null>(null);
   const today = useToday();
@@ -130,7 +130,7 @@ export function Hero({ homes, holidays, whatsappNumber, heroImage }: Props) {
                   {nextHint === "Long weekend" ? ", a long weekend." : "."} Holiday dates book out first.
                 </>
               ) : (
-                <>Holiday weekends in Shimla book out first. Tell us your dates early.</>
+                <>{note}</>
               )}
             </span>
           </p>

@@ -1,31 +1,33 @@
 // Shared layout for the policy pages: title, last-updated date, an "On this page" menu (sticky on computers),
-// numbered sections, a contact box and links to the other policies.
+// numbered sections, a contact box and links to the other policies. All the words come from the admin panel
+// (Website text > Policies); section text is Markdown with {email}, {host}, {advance_percent} and {tax_percent}.
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { whatsappLink } from "@/lib/format";
-import type { SiteInfo } from "@/lib/types";
+import { anchorId, fill } from "@/lib/text";
+import type { PolicyKey, SiteContent, SiteInfo } from "@/lib/types";
+import { Markdown } from "@/components/ui/Markdown";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-export type PolicySection = { id: string; title: string; body: React.ReactNode };
-export type PolicyKey = "privacy" | "cancellation" | "terms";
-
-export const policies: { key: PolicyKey; href: string; title: string; text: string }[] = [
-  { key: "privacy", href: "/privacy-policy", title: "Privacy policy", text: "What we collect when you contact us, why, and your rights." },
-  { key: "cancellation", href: "/cancellation-policy", title: "Cancellation and refunds", text: "Changing or cancelling a stay, and how refunds work." },
-  { key: "terms", href: "/terms", title: "Terms of stay", text: "Booking, payment, check-in and the house rules." },
+/** Where each policy lives. The addresses are fixed; titles and text come from the admin panel. */
+export const policyPages: { key: PolicyKey; href: string }[] = [
+  { key: "privacy", href: "/privacy-policy" },
+  { key: "cancellation", href: "/cancellation-policy" },
+  { key: "terms", href: "/terms" },
 ];
 
-type Props = {
-  current: PolicyKey;
-  title: string;
-  intro: string;
-  updated: string;
-  note?: string;
-  sections: PolicySection[];
-  site: SiteInfo;
-};
+type Props = { current: PolicyKey; policies: SiteContent["policies"]; site: SiteInfo };
 
-export function PolicyLayout({ current, title, intro, updated, note, sections, site }: Props) {
+export function PolicyLayout({ current, policies, site }: Props) {
+  const { title, intro, updated, note } = policies[current];
+  // Ids for the "On this page" links, made unique if two sections share a title.
+  const seen = new Map<string, number>();
+  const sections = policies[current].sections.map((s) => {
+    const base = anchorId(s.title);
+    const n = (seen.get(base) ?? 0) + 1;
+    seen.set(base, n);
+    return { ...s, id: n > 1 ? `${base}-${n}` : base };
+  });
   return (
     <div className="mx-auto max-w-site px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pt-32">
       <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted">
@@ -33,9 +35,9 @@ export function PolicyLayout({ current, title, intro, updated, note, sections, s
       </nav>
       <header className="max-w-3xl">
         <h1 className="text-[2.2rem] sm:text-[2.8rem]">{title}</h1>
-        <p className="mt-4 text-lg text-muted">{intro}</p>
+        <p className="mt-4 text-lg text-muted">{fill(intro, site)}</p>
         <p className="mt-3 text-sm text-muted">Last updated {updated}</p>
-        {note && <p className="mt-5 rounded-2xl bg-peach px-4 py-3 text-sm text-ink">{note}</p>}
+        {note && <p className="mt-5 rounded-2xl bg-peach px-4 py-3 text-sm text-ink">{fill(note, site)}</p>}
       </header>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[15rem_1fr]">
@@ -61,7 +63,7 @@ export function PolicyLayout({ current, title, intro, updated, note, sections, s
                 <span className="mr-2 text-pine-dark">{i + 1}.</span>
                 {s.title}
               </h2>
-              <div className="policy-body mt-4 space-y-3 text-ink">{s.body}</div>
+              <Markdown className="policy-body mt-4 space-y-3 text-ink">{fill(s.body, site)}</Markdown>
             </section>
           ))}
 
@@ -90,8 +92,9 @@ export function PolicyLayout({ current, title, intro, updated, note, sections, s
           <nav aria-label="Other policies" className="mt-10">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Other policies</p>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-              {policies
+              {policyPages
                 .filter((p) => p.key !== current)
+                .map((p) => ({ ...p, title: policies[p.key].title, text: policies[p.key].summary }))
                 .map((p) => (
                   <li key={p.key}>
                     <Link href={p.href} className="group flex h-full items-start justify-between gap-3 rounded-2xl border border-line bg-card p-5 transition hover:border-forest">

@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Location } from "@/lib/types";
 
-export function LocationCards({ locations }: { locations: Location[] }) {
+export function LocationCards({ locations, title }: { locations: Location[]; title: string }) {
   const row = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: true });
 
@@ -37,7 +37,7 @@ export function LocationCards({ locations }: { locations: Location[] }) {
   return (
     <section aria-labelledby="locations-title" className="mx-auto max-w-site px-4 pb-4 pt-10 sm:px-6 lg:px-8 lg:pt-12">
       <div className="flex items-end justify-between gap-4">
-        <h2 id="locations-title" className="text-2xl sm:text-3xl">Explore your escape?</h2>
+        <h2 id="locations-title" className="text-2xl sm:text-3xl">{title}</h2>
         {!(edges.start && edges.end) && (
           <div className="hidden gap-2 sm:flex">
             <button type="button" onClick={() => scroll(-1)} disabled={edges.start} aria-label="Previous locations" className={arrow}><ChevronLeft size={20} aria-hidden /></button>

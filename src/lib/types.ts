@@ -49,7 +49,7 @@ export type HomeDetail = HomeCard & {
   reviews: Review[];
 };
 
-export type Place = { id: number; name: string; category: string; description: string; minutesByCar: number | null };
+export type Place = { id: number; name: string; category: string; description: string; minutesByCar: number | null; locationId: number | null };
 
 export type SiteInfo = {
   hostName: string;
@@ -88,3 +88,33 @@ export type SiteImages = Record<string, SiteImage>;
 export type Location = { slug: string; name: string; description: string; image: string; imageAlt: string; homeCount: number };
 /** A home on a location page, with a few photos for the card slider and its amenities for chips and filters. */
 export type LocationHome = HomeCard & { photos: { url: string; alt: string }[]; amenities: string[] };
+
+/** Website text edited in the admin panel ("Website text"). See backend/src/lib/content.ts for the starting text. */
+type Heading = { eyebrow: string; title: string; intro: string };
+export type Policy = { title: string; summary: string; intro: string; updated: string; note: string; sections: { title: string; body: string }[] };
+export type PolicyKey = "privacy" | "cancellation" | "terms";
+export type SiteContent = {
+  home: {
+    heroNote: string;
+    highlights: { title: string; text: string }[];
+    locationsTitle: string;
+    collection: Heading;
+    guideCard: { title: string; badge: string };
+    tripsCard: { title: string; badge: string; points: string[]; link: string };
+    homes: Heading;
+    day: { eyebrow: string; title: string };
+    goodFor: { eyebrow: string; title: string };
+    reviews: { eyebrow: string; title: string; description: string };
+    around: Heading;
+    seasons: Heading;
+    faq: { eyebrow: string; title: string };
+    contact: { title: string; text: string };
+  };
+  dayStory: { time: string; title: string; text: string; image: string }[];
+  seasons: { name: string; months: string; temp: string; text: string; image: string }[];
+  stayTypes: { type: Exclude<GuestType, "general">; slug: string; title: string; text: string }[];
+  faqs: { q: string; a: string }[];
+  about: { eyebrow: string; title: string; body: string };
+  guide: { eyebrow: string; title: string; intro: string; gettingHereTitle: string; gettingHere: { title: string; text: string }[]; seasonsTitle: string };
+  policies: { title: string; intro: string } & Record<PolicyKey, Policy>;
+};
