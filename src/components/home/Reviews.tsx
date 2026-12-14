@@ -25,7 +25,7 @@ export function Reviews({ reviews, limit = 6 }: { reviews: Review[]; limit?: num
               setFilter(f);
               setShowAll(false);
             }}
-            className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${filter === f ? "border-forest bg-forest text-white" : "border-line bg-card text-forest hover:border-forest"}`}
+            className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${filter === f ? "border-forest bg-forest text-white" : "border-line bg-card text-heading hover:border-forest"}`}
           >
             {f === "all" ? "All reviews" : f === "general" ? "Other guests" : guestTypeLabel[f]}
           </button>
@@ -34,13 +34,13 @@ export function Reviews({ reviews, limit = 6 }: { reviews: Review[]; limit?: num
       <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((r) => (
           <li key={r.id} className="flex flex-col rounded-card border border-line bg-card p-6 transition-shadow duration-300 hover:shadow-soft">
-            <div className="flex gap-0.5 text-pine" aria-label={`${r.rating} out of 5 stars`}>
+            <div className="flex gap-0.5 text-star" aria-label={`${r.rating} out of 5 stars`}>
               {Array.from({ length: r.rating }, (_, i) => (
                 <Star key={i} size={16} fill="currentColor" aria-hidden />
               ))}
             </div>
             <blockquote className="mt-3 flex-1 text-ink">“{r.body}”</blockquote>
-            <p className="mt-4 text-sm font-semibold text-forest">{r.guestName}</p>
+            <p className="mt-4 text-sm font-semibold text-heading">{r.guestName}</p>
             <p className="text-xs text-muted">
               {r.stayMonth} · via {r.source}
             </p>

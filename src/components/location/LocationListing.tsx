@@ -51,7 +51,7 @@ export function LocationListing({ location, homes }: { location: Omit<Location, 
   return (
     <div className="mx-auto max-w-site px-4 pb-16 pt-24 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted">
-        <Link href="/" className="hover:text-forest">Home</Link> / <span className="text-forest">{location.name}</span>
+        <Link href="/" className="hover:text-forest">Home</Link> / <span className="text-heading">{location.name}</span>
       </nav>
       <div className="grid gap-8 lg:grid-cols-[17rem_1fr]">
         <aside className="hidden lg:block" aria-label="Filters">
@@ -69,7 +69,7 @@ export function LocationListing({ location, homes }: { location: Omit<Location, 
               {noun(shown.length)} in {location.name}
             </p>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => setSheet(true)} className="flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-semibold text-forest lg:hidden">
+              <button type="button" onClick={() => setSheet(true)} className="flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-semibold text-heading lg:hidden">
                 <SlidersHorizontal size={16} aria-hidden /> Filters{active ? " (on)" : ""}
               </button>
               <Select label="Sort by" value={sort} options={sorts} onChange={setSort} align="end" />
@@ -84,7 +84,7 @@ export function LocationListing({ location, homes }: { location: Omit<Location, 
             </ul>
           ) : (
             <div className="mt-5 rounded-card border border-dashed border-line p-10 text-center">
-              <p className="font-semibold text-forest">{homes.length ? "No properties match these filters." : `Properties in ${location.name} are coming soon.`}</p>
+              <p className="font-semibold text-heading">{homes.length ? "No properties match these filters." : `Properties in ${location.name} are coming soon.`}</p>
               {homes.length > 0 && <button type="button" onClick={() => setFilters(none)} className="mt-3 min-h-11 font-semibold text-forest underline underline-offset-4">Clear all filters</button>}
             </div>
           )}
@@ -104,7 +104,7 @@ function FilterPanel({ filters, setFilters, floor, ceil, bedroomOptions, onClear
   return (
     <div>
       <div className="flex items-center justify-between">
-        <p className="font-display text-2xl text-forest">Filters</p>
+        <p className="font-display text-2xl text-heading">Filters</p>
         <button type="button" onClick={onClear} disabled={!active} className="min-h-11 text-sm font-semibold text-pine-dark disabled:text-muted">Clear all</button>
       </div>
 
@@ -156,7 +156,7 @@ function FilterSheet({ children, onClose, count }: { children: React.ReactNode; 
 
   return createPortal(
     <div className="fixed inset-0 z-[80] lg:hidden">
-      <div className="absolute inset-0 bg-night/55" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 bg-scrim/55" onClick={onClose} aria-hidden />
       <div role="dialog" aria-modal="true" aria-label="Filters" className="absolute inset-x-0 bottom-0 flex max-h-[90svh] flex-col rounded-t-[1.6rem] bg-card shadow-2xl">
         <div className="flex justify-end px-3 pt-3">
           <button type="button" onClick={onClose} aria-label="Close filters" className="grid size-11 place-items-center rounded-full hover:bg-stone"><X size={22} aria-hidden /></button>

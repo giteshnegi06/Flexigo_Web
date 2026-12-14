@@ -13,9 +13,9 @@ export function ThankYouDetails() {
   return (
     <div className="mx-auto mt-8 max-w-md rounded-card bg-card p-6 text-left shadow-soft">
       <p className="text-sm text-muted">Request number {id}</p>
-      <p className="mt-1 text-xl font-semibold text-forest">{home}</p>
+      <p className="mt-1 text-xl font-semibold text-heading">{home}</p>
       <p className="text-muted">{prettyDate(checkIn)} to {prettyDate(checkOut)}</p>
-      {Number.isFinite(total) && total > 0 && <p className="mt-3 text-forest">Quoted total: <strong>{inr(total)}</strong></p>}
+      {Number.isFinite(total) && total > 0 && <p className="mt-3 text-heading">Quoted total: <strong>{inr(total)}</strong></p>}
     </div>
   );
 }

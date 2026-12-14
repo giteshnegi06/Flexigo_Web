@@ -29,9 +29,9 @@ export default async function GuidePage() {
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((p) => (
               <li key={p.id} data-reveal className="rounded-card border border-line bg-card p-6 transition-shadow duration-300 hover:shadow-soft">
-                <p className="flex items-center gap-2 text-lg font-semibold text-forest"><MapPin size={18} className="text-pine-dark" aria-hidden /> {p.name}</p>
+                <p className="flex items-center gap-2 text-lg font-semibold text-heading"><MapPin size={18} className="text-pine-dark" aria-hidden /> {p.name}</p>
                 <p className="mt-2 text-muted">{p.description}</p>
-                {p.minutesByCar && <p className="mt-3 flex items-center gap-2 text-sm text-forest"><Car size={16} aria-hidden /> About {p.minutesByCar} min by car</p>}
+                {p.minutesByCar && <p className="mt-3 flex items-center gap-2 text-sm text-heading"><Car size={16} aria-hidden /> About {p.minutesByCar} min by car</p>}
               </li>
             ))}
           </ul>
@@ -41,8 +41,8 @@ export default async function GuidePage() {
       <section className="mt-16" aria-labelledby="getting-here">
         <h2 id="getting-here" className="text-3xl">Getting here</h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          <li className="flex gap-3 rounded-card border border-line bg-card p-6 transition-shadow duration-300 hover:shadow-soft"><Car className="shrink-0 text-pine-dark" aria-hidden /> <span><strong className="text-forest">By road.</strong> <span className="text-muted">Shimla is on the Chandigarh to Shimla highway. Exact directions are shared after booking.</span></span></li>
-          <li className="flex gap-3 rounded-card border border-line bg-card p-6 transition-shadow duration-300 hover:shadow-soft"><Train className="shrink-0 text-pine-dark" aria-hidden /> <span><strong className="text-forest">By rail.</strong> <span className="text-muted">Take the Kalka to Shimla toy train for the scenic route. A pickup can be arranged on request.</span></span></li>
+          <li className="flex gap-3 rounded-card border border-line bg-card p-6 transition-shadow duration-300 hover:shadow-soft"><Car className="shrink-0 text-pine-dark" aria-hidden /> <span><strong className="text-heading">By road.</strong> <span className="text-muted">Shimla is on the Chandigarh to Shimla highway. Exact directions are shared after booking.</span></span></li>
+          <li className="flex gap-3 rounded-card border border-line bg-card p-6 transition-shadow duration-300 hover:shadow-soft"><Train className="shrink-0 text-pine-dark" aria-hidden /> <span><strong className="text-heading">By rail.</strong> <span className="text-muted">Take the Kalka to Shimla toy train for the scenic route. A pickup can be arranged on request.</span></span></li>
         </ul>
       </section>
 

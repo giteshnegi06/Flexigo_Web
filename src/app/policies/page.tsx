@@ -22,7 +22,7 @@ export default function PoliciesPage() {
                 <span className="grid size-12 place-items-center rounded-full border border-line text-pine-dark">
                   <Icon size={22} aria-hidden />
                 </span>
-                <span className="mt-5 flex items-center justify-between gap-2 font-display text-2xl text-forest">
+                <span className="mt-5 flex items-center justify-between gap-2 font-display text-2xl text-heading">
                   {p.title}
                   <ArrowUpRight size={20} className="text-muted transition group-hover:text-forest" aria-hidden />
                 </span>

@@ -165,10 +165,10 @@ export function DateRangeField({ today, checkIn, checkOut, slug, minNights, holi
         !wide &&
         createPortal(
           <div className="fixed inset-0 z-[70]">
-            <div className="absolute inset-0 bg-night/55" onClick={close} aria-hidden />
+            <div className="absolute inset-0 bg-scrim/55" onClick={close} aria-hidden />
             <div ref={sheet} role="dialog" aria-modal="true" aria-label="Choose your dates" className="absolute inset-x-0 bottom-0 flex max-h-[92svh] flex-col rounded-t-[1.6rem] bg-card shadow-2xl">
               <div className="flex items-center justify-between border-b border-line px-4 py-3">
-                <p className="font-display text-xl text-forest">Choose your dates</p>
+                <p className="font-display text-xl text-heading">Choose your dates</p>
                 <button type="button" onClick={close} aria-label="Close" className="grid size-11 place-items-center rounded-full hover:bg-stone">
                   <X size={22} aria-hidden />
                 </button>

@@ -31,7 +31,7 @@ export default function BookPage() {
             <li key={n} className="flex gap-4">
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-forest font-semibold text-white">{n}</span>
               <span>
-                <span className="block text-lg font-semibold text-forest">{t}</span>
+                <span className="block text-lg font-semibold text-heading">{t}</span>
                 <span className="text-muted">{d}</span>
               </span>
             </li>

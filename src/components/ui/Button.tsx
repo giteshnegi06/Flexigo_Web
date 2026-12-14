@@ -10,8 +10,8 @@ const base =
 
 const variants: Record<Variant, string> = {
   solid: "bg-forest text-white shadow-[0_6px_16px_-8px_rgb(28_43_36/0.6)] before:bg-forest-soft",
-  outline: "border border-line bg-card text-forest before:bg-stone hover:border-forest/40",
-  light: "bg-card text-forest before:bg-stone",
+  outline: "border border-line bg-card text-heading before:bg-stone hover:border-forest/40",
+  light: "bg-card text-heading before:bg-stone",
   whatsapp: "border border-whatsapp/40 bg-card text-whatsapp before:bg-whatsapp hover:text-white",
 };
 

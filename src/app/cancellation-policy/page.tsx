@@ -46,7 +46,7 @@ export default async function CancellationPolicyPage() {
           <div className="overflow-hidden rounded-2xl border border-line">
             <table className="w-full text-left text-sm sm:text-base">
               <caption className="sr-only">Refund of the advance by how early you cancel</caption>
-              <thead className="bg-stone text-forest">
+              <thead className="bg-stone text-heading">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">When you cancel</th>
                   <th scope="col" className="px-4 py-3 font-semibold">What you get back</th>

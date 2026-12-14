@@ -70,7 +70,7 @@ export function Hero({ homes, holidays, whatsappNumber, heroImage }: Props) {
     <section ref={root} aria-label="Welcome to FlexiGo Stays" className="relative bg-card pb-4">
       {/* Photo area. Its height leaves room below for the holiday strip, so the whole search is in the first screen. */}
       <div
-        className="relative isolate h-[calc(100svh-9.5rem)] max-h-[52rem] min-h-[34rem] overflow-hidden bg-night md:h-[calc(100svh-6rem)] lg:h-[calc(100svh-5.5rem)]"
+        className="relative isolate h-[calc(100svh-9.5rem)] max-h-[52rem] min-h-[34rem] overflow-hidden bg-scrim md:h-[calc(100svh-6rem)] lg:h-[calc(100svh-5.5rem)]"
         onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
         onPointerLeave={() => setHeld(false)}
         onFocus={() => setHeld(true)}
@@ -98,7 +98,7 @@ export function Hero({ homes, holidays, whatsappNumber, heroImage }: Props) {
           ))}
         </div>
         {/* Darker at the top for the menu and at the bottom behind the search card, clear in the middle */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-night/60 via-night/25 to-night/65" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-scrim/60 via-scrim/25 to-scrim/65" />
 
         <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className={`${arrow} left-1 sm:left-4 lg:left-8`}>
           <ChevronLeft size={34} strokeWidth={1.5} aria-hidden />

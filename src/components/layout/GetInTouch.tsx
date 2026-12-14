@@ -80,7 +80,7 @@ function ContactDialog({ hostName, phone, whatsappNumber, onClose }: Props & { o
 
   return createPortal(
     <div className="fixed inset-0 z-[85] flex items-end justify-center md:items-center md:p-6">
-      <div ref={backdrop} className="absolute inset-0 bg-night/60 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
+      <div ref={backdrop} className="absolute inset-0 bg-scrim/60 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
       <div ref={box} role="dialog" aria-modal="true" aria-labelledby="touch-title" className="relative max-h-[94svh] w-full overflow-y-auto overscroll-contain rounded-t-[1.6rem] bg-card shadow-2xl md:max-w-md md:rounded-card" data-lenis-prevent>
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 grid size-11 place-items-center rounded-full hover:bg-stone">
           <X size={22} aria-hidden />
@@ -90,14 +90,14 @@ function ContactDialog({ hostName, phone, whatsappNumber, onClose }: Props & { o
           {sent ? (
             <div className="py-4 text-center">
               <CircleCheck size={48} className="mx-auto text-pine-dark" aria-hidden />
-              <p id="touch-title" className="mt-3 font-display text-2xl text-forest">Thank you, {sent.name.split(" ")[0]}</p>
+              <p id="touch-title" className="mt-3 font-display text-2xl text-heading">Thank you, {sent.name.split(" ")[0]}</p>
               <p className="mt-2 text-muted">{host} will call you on {sent.phone} soon.</p>
               <Button type="button" onClick={onClose} className="mt-6 w-full">Back to the website</Button>
             </div>
           ) : (
             <>
               <span className="grid size-12 place-items-center rounded-full bg-chip text-forest"><PhoneCall size={22} aria-hidden /></span>
-              <p id="touch-title" className="mt-3 pr-10 font-display text-[1.75rem] leading-tight text-forest">Get in touch</p>
+              <p id="touch-title" className="mt-3 pr-10 font-display text-[1.75rem] leading-tight text-heading">Get in touch</p>
               <p className="mt-1 text-muted">Planning a stay in Shimla? Leave your number and {host} will call you back.</p>
 
               <form onSubmit={submit} className="mt-5 space-y-3">
@@ -120,7 +120,7 @@ function ContactDialog({ hostName, phone, whatsappNumber, onClose }: Props & { o
                 <a href={whatsappLink(whatsappNumber, "Hi, I have a question about FlexiGo Stays.")} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-line text-sm font-semibold text-whatsapp transition hover:bg-stone">
                   <WhatsAppIcon size={18} /> WhatsApp
                 </a>
-                <a href={`tel:${phone.replace(/\s/g, "")}`} className="flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-line text-sm font-semibold text-forest transition hover:bg-stone">
+                <a href={`tel:${phone.replace(/\s/g, "")}`} className="flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-line text-sm font-semibold text-heading transition hover:bg-stone">
                   <Phone size={17} aria-hidden /> Call<span className="hidden sm:inline"> {phone}</span>
                 </a>
               </div>
